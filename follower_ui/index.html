@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Following</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">GitHub Following</a>
+      <span id="owner" class="owner" hidden></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <a id="back-home" class="back-home" href="#home" hidden>← Home</a>
+        <h1 id="page-title" tabindex="-1">Review your GitHub connections</h1>
+        <p id="account-count"></p>
+      </div>
+      <button type="button" id="refresh">Refresh</button>
+    </div>
+
+    <p id="feedback" class="feedback" role="status">Loading accounts…</p>
+    <div id="operation-progress" class="operation-progress" role="progressbar"
+         aria-label="Account update progress" aria-valuemin="0" aria-valuenow="0" hidden>
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <nav id="home" class="section-grid" aria-label="Review sections">
+      <a class="section-card" href="#unfollow">
+        <h2>Doesn’t follow you back</h2>
+        <span class="section-count" id="unfollow-count">Loading…</span>
+        <span class="section-action">Review and unfollow <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="section-card" href="#follow">
+        <h2>Followers you haven’t followed back</h2>
+        <span class="section-count" id="follow-count">Loading…</span>
+        <span class="section-action">Review and follow <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+
+    <section id="section-page" class="account-panel" aria-labelledby="page-title" hidden>
+      <div class="toolbar">
+        <input type="search" id="search" aria-label="Filter by GitHub username" placeholder="Filter by username" disabled>
+        <button type="button" class="danger" id="review" disabled>Unfollow selected</button>
+      </div>
+      <div class="selection-bar">
+        <label><input type="checkbox" id="select-shown" disabled> Select shown</label>
+        <span id="selection-count" aria-live="polite">0 selected</span>
+        <button type="button" class="quiet" id="clear-selection" hidden>Clear</button>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <ul id="accounts" class="accounts" aria-label="Accounts"></ul>
+    </section>
+  </main>
+
+  <dialog id="confirmation" aria-labelledby="confirmation-title">
+    <h2 id="confirmation-title"></h2>
+    <ul id="confirmation-list" aria-label="Selected accounts"></ul>
+    <div class="dialog-actions">
+      <button type="button" id="cancel" autofocus>Cancel</button>
+      <button type="button" class="danger" id="confirm">Unfollow</button>
+    </div>
+  </dialog>
+
+  <template id="account-row">
+    <li class="account-row">
+      <input type="checkbox">
+      <span class="avatar" aria-hidden="true"><span></span><img alt="" decoding="async" loading="lazy"></span>
+      <a target="_blank" rel="noopener noreferrer"></a>
+    </li>
+  </template>
+</body>
+</html>
